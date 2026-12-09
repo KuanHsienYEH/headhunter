@@ -1,7 +1,12 @@
 import { Resend } from 'resend'
 
 const SITE   = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
-const NOTIFY = process.env.NOTIFY_EMAIL ?? ''
+/* 內部通知收件人 — 多組以逗號分隔；未設定時使用預設顧問帳號 */
+const NOTIFY_TO = [
+  'mavis_chang@jujianghr.com.tw',
+  'louis_yeh@jujianghr.com.tw',
+]
+
 /* 寄件地址 — 網域需先在 Resend 完成驗證 */
 const FROM   = process.env.MAIL_FROM ?? '巨將人力資源 <noreply@jujianghr.com.tw>'
 
@@ -24,7 +29,7 @@ export async function notifyNewResume(data: {
   try {
     await getResend().emails.send({
       from:    FROM,
-      to:      NOTIFY,
+      to:      NOTIFY_TO,
       subject: `[新履歷] ${data.name}｜${data.currentTitle ?? '未填職銜'}`,
       html: `
         <p>有新的履歷登記</p>
@@ -51,7 +56,7 @@ export async function notifyNewInquiry(data: {
   try {
     await getResend().emails.send({
       from:    FROM,
-      to:      NOTIFY,
+      to:      NOTIFY_TO,
       subject: `[新委託] ${data.company}｜${data.position}`,
       html: `
         <p>有新的企業委託</p>
